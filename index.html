@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Deutsch Lernen 德语学习</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ec;--surface:#ffffff;--surface2:#f7f9f6;--ink:#15211a;--muted:#6b7a6f;--line:#dde5dc;--green:#14532d;--green2:#1a7a45;--gold:#c08a12;--goldbg:#fef3c7;--blue:#1d4ed8;--rose:#be123c;--teal:#0f766e;--radius:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#101512;--surface:#1a211c;--surface2:#222b25;--ink:#eef3ee;--muted:#a7b5aa;--line:#2e3a31;--green:#86efac;--green2:#4ade80;--goldbg:#3a2f0a}}
+*{box-sizing:border-box} body{margin:0;font-family:"Noto Sans SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{min-height:40px} button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+.hero{padding:28px 0 18px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:flex-end}
+.hero h1{font-family:"Noto Serif SC",Georgia,serif;font-size:clamp(32px,6vw,56px);line-height:.95;margin:0;letter-spacing:-.02em}
+.hero h1 span{color:var(--green2);font-style:italic}
+.hero p{color:var(--muted);max-width:560px;line-height:1.7;margin:12px 0 0;font-size:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;min-width:104px}
+.stat b{font-size:26px;display:block;line-height:1}.stat span{font-size:12px;color:var(--muted)}
+.nav{position:sticky;top:10px;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:6px;display:flex;gap:6px;flex-wrap:wrap}
+.nav button{flex:1 1 40%;white-space:nowrap;border:0;background:transparent;border-radius:999px;padding:10px 10px;font-weight:700;color:var(--muted);font-size:14px}
+@media(min-width:640px){.nav{border-radius:999px}.nav button{flex:1}}
+.nav button.active{background:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.nav button.active{color:#0b120d}}
+.view{display:none;margin-top:20px}.view.active{display:block}
+.scenes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;font-weight:700}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+.toolbar input,.toolbar select{flex:1;min-width:160px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}
+.card.learned{outline:2px solid var(--green2);outline-offset:-2px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.badge{font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.badge.der{color:var(--blue)} .badge.die{color:var(--rose)} .badge.das{color:var(--teal)}
+.de{font-family:Georgia,serif;font-size:28px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.de small{font-size:16px;color:var(--muted);font-family:"Noto Sans SC",sans-serif}
+.cn{font-weight:700;font-size:16px}.pinyin{color:var(--muted);font-size:13px;line-height:1.6}
+.expand{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.7}
+.expand b{color:var(--green)}
+.example{font-size:13px;line-height:1.6;color:var(--muted);border-left:3px solid var(--gold);padding-left:10px}
+.example i{color:var(--ink);font-family:Georgia,serif}
+.actions{display:flex;gap:8px;margin-top:auto}
+.btn{flex:1;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:800;padding:10px}
+.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.gold{background:var(--goldbg);border-color:#fde68a;color:#92400e}
+.iconbtn{width:42px;flex:0 0 42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:18px}
+.rule{background:#111827;color:#f9fafb;border-radius:20px;padding:20px;margin-bottom:18px}
+.rule h3{margin:0 0 6px;font-size:20px}.rule p{color:#cbd5e1;line-height:1.7;font-size:14px}
+.numgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.num{background:#1f2937;border:1px solid #374151;border-radius:10px;padding:7px 9px;font-size:13px}.num b{color:#fde68a}
+.exc{background:#7f1d1d;border-color:#991b1b}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.panel h2{margin:0 0 8px;font-size:22px}.panel p{color:var(--muted);line-height:1.7}
+.flash{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:24px}
+.flash .big{font-family:Georgia,serif;font-size:44px;font-weight:700}
+.rate{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.rate{grid-template-columns:1fr}}
+.rate button{border-radius:14px;padding:14px;font-weight:900;border:1px solid var(--line);background:var(--surface)}
+.list{display:grid;gap:10px}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green2)}
+.future{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:640px){.future{grid-template-columns:1fr}}
+.future div{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:18px}
+.tag{font-size:11px;background:var(--goldbg);color:#92400e;padding:4px 7px;border-radius:999px;font-weight:800}
+.curve{width:100%;height:auto;background:var(--surface2);border-radius:14px;border:1px solid var(--line)}
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:28px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div style="font-size:12px;letter-spacing:.18em;font-weight:900;color:var(--gold)">VOKABELN · SZENEN · WIEDERHOLUNG</div>
+      <h1>Deutsch<br><span>lernen,</span> Szene<br>für Szene.</h1>
+      <p>见见的德语单词站 — 不只背数字。按真实场景学：吃东西、养宠物、过日子、去餐厅点单、坐火车出行。名词看性别和复数，动词看过去式和第二分词，形容词看比较级，背会一个就进单词库，按艾宾浩斯曲线回来复习。</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">0</b><span>全部单词</span></div>
+      <div class="stat"><b id="statLearned">0</b><span>已加入单词库</span></div>
+      <div class="stat"><b id="statDue">0</b><span>待复习</span></div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="主导航">
+    <button class="active" data-view="learn">📚 场景学习</button>
+    <button data-view="bank">🗂️ 我的单词库 <span id="bankCount"></span></button>
+    <button data-view="review">🔁 复习模块</button>
+    <button data-view="future">✦ 接下来</button>
+  </nav>
+
+  <!-- LEARN -->
+  <section id="view-learn" class="view active">
+    <div class="scenes" id="sceneChips"></div>
+
+    <div id="numberRule" class="rule">
+      <h3>数字不是死背到底 — 0–12 单独记，13 以后拼出来</h3>
+      <p>这是你已经在日历里练的那套规律，这里完整保留：先把 0–12 记牢，后面全是组合。</p>
+      <div class="numgrid" id="numGrid"></div>
+      <p style="margin-top:14px"><b style="color:#fde68a">13–19：</b>个位 + <i>zehn</i>，如 <i>dreizehn</i> (13)、<i>vierzehn</i> (14) &nbsp;·&nbsp; <span style="color:#fca5a5">例外：16 sechzehn（sechs 去 s）、17 siebzehn（sieben 去 en）</span><br>
+      <b style="color:#fde68a">整十：</b>词干 + <i>zig</i>，如 <i>vierzig</i> (40)、<i>fünfzig</i> (50) &nbsp;·&nbsp; <span style="color:#fca5a5">例外：20 zwanzig、30 dreißig（唯一带 ß）、60 sechzig、70 siebzig</span><br>
+      <b style="color:#fde68a">21–99：</b>先说个位 + <i>und</i> + 十位，和中文反着：21 = <i>einundzwanzig</i>（一和二十）<br>
+      <b style="color:#fde68a">整百 / 整千：</b>数字 + <i>hundert / tausend</i>：<i>einhundert</i> (100)、<i>zweihundert</i> (200)、<i>eintausend</i> (1000)，1 要变成 <i>ein-</i>。</p>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="搜索德语 / 中文，如 Apfel、吃、火车…">
+      <select id="typeFilter"><option value="all">全部词性</option><option value="noun">只看名词</option><option value="verb">只看动词</option><option value="adj">只看形容词</option><option value="phrase">只看短语</option></select>
+    </div>
+    <div class="grid" id="wordGrid"></div>
+    <div id="noResult" class="empty" style="display:none">这个场景下没找到这个词，换个关键词试试。</div>
+  </section>
+
+  <!-- BANK -->
+  <section id="view-bank" class="view">
+    <div class="panel" style="margin-bottom:14px"><h2>我的单词库</h2><p>点过「✓ 背会了」的词会自动进到这里，并同步进入复习队列。每个词都标了它在艾宾浩斯曲线上的阶段和下一次复习间隔。本页关闭后不保存 — 这是本次打开期间的学习进度。</p><div class="progress"><i id="bankProg" style="width:0%"></i></div><p id="bankHint" style="font-size:13px"></p></div>
+    <div class="list" id="bankList"></div>
+    <div id="bankEmpty" class="panel empty">单词库还是空的。<br>去「场景学习」里，看到一个背会的词，点它卡片上的 <b>✓ 背会了 · 加入复习</b>。</div>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="view-review" class="view">
+    <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:14px" class="reviewLayout">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>复习 · 闪卡</h2><span class="tag" id="reviewStage">还没有词</span></div>
+        <div class="flash" id="flashArea"></div>
+        <div id="rateRow" class="rate" style="display:none">
+          <button onclick="rateWord('forget')">😵 忘了<br><small style="font-weight:400;color:var(--muted)">回到 5 分钟后</small></button>
+          <button onclick="rateWord('fuzzy')">🤔 模糊<br><small style="font-weight:400;color:var(--muted)">保持当前间隔</small></button>
+          <button onclick="rateWord('know')">✅ 记得<br><small style="font-weight:400;color:var(--muted)">进入下一阶段</small></button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>艾宾浩斯遗忘曲线</h2>
+        <p>刚背完记得最牢，然后掉得最快。在掉下去之前复习一次，曲线就会变平 — 这就是间隔重复。</p>
+        <svg class="curve" viewBox="0 0 320 180" role="img" aria-label="遗忘曲线示意图">
+          <path d="M20 20 C 70 90, 110 130, 300 155" fill="none" stroke="#dc2626" stroke-width="3"/>
+          <path d="M20 20 C 60 55, 90 70, 130 78 L130 30 C 170 80, 210 95, 260 102 L260 55 C 280 85, 295 92, 300 94" fill="none" stroke="#1a7a45" stroke-width="3"/>
+          <text x="20" y="172" font-size="11" fill="#6b7a6f">刚背完 → 5分 · 30分 · 12时 · 1天 · 2天 · 4天 · 7天 · 15天</text>
+          <text x="200" y="145" font-size="11" fill="#dc2626">不复习</text>
+          <text x="200" y="45" font-size="11" fill="#1a7a45">按时复习</text>
+        </svg>
+        <p style="font-size:13px"><b style="color:var(--ink)">复习间隔：</b>5 分钟 → 30 分钟 → 12 小时 → 1 天 → 2 天 → 4 天 → 7 天 → 15 天 → 30 天。点「记得」升一级，点「忘了」回到起点。</p>
+        <div class="list" id="dueList" style="margin-top:12px"></div>
+      </div>
+    </div>
+    <style>@media(max-width:760px){.reviewLayout{grid-template-columns:1fr !important}}</style>
+  </section>
+
+  <!-- FUTURE -->
+  <section id="view-future" class="view">
+    <div class="panel" style="margin-bottom:14px"><h2>接下来要加的 — 先把单词打牢</h2><p>你说的后续功能都留好了位置，现在先专注单词这一版。等单词库用顺手了，再依次打开下面四块。</p></div>
+    <div class="future">
+      <div><span class="tag">规划中</span><h3>💬 场景对话</h3><p style="color:var(--muted);line-height:1.7">把本页的词放进真实对话：餐厅点单、问路、买票，一句一句跟读和替换练习。</p></div>
+      <div><span class="tag">规划中</span><h3>🎧 文章 · 听力</h3><p style="color:var(--muted);line-height:1.7">短文 + 原声听力，生词点一下就回到本页的词卡，并自动加入复习。</p></div>
+      <div><span class="tag">规划中</span><h3>🎙️ 跟读练习</h3><p style="color:var(--muted);line-height:1.7">听一句、跟读一句，对比发音，重读和连读单独标出来。</p></div>
+      <div><span class="tag">规划中</span><h3>🤖 AI 对话 · 语法自检</h3><p style="color:var(--muted);line-height:1.7">用德语聊天，AI 顺手帮你查冠词、语序和动词变位错在哪，并生成订正句。</p></div>
+    </div>
+  </section>
+
+  <footer>发音按钮用设备自带的德语语音（de-DE）朗读。冠词颜色：<span style="color:var(--blue);font-weight:700">der 阳性</span> · <span style="color:var(--rose);font-weight:700">die 阴性 / 复数</span> · <span style="color:var(--teal);font-weight:700">das 中性</span> — 看颜色记性别，比死背快。</footer>
+</div>
+
+<script>
+var SCENES=[
+ {id:'all',name:'全部场景',desc:''},
+ {id:'zahlen',name:'🔢 数字 Zahlen',desc:''},
+ {id:'essen',name:'🍞 食物 Essen',desc:''},
+ {id:'tiere',name:'🐶 动物 Tiere',desc:''},
+ {id:'alltag',name:'🏠 日常生活 Alltag',desc:''},
+ {id:'restaurant',name:'🍽️ 餐厅点单 Restaurant',desc:''},
+ {id:'reisen',name:'🚆 出行 Reisen',desc:''},
+];
+var WORDS=[
+ // Zahlen special nouns/verbs/adj
+ {id:'zahl',scene:'zahlen',type:'noun',article:'die',de:'Zahl',cn:'数字，数目',plural:'die Zahlen · 词尾 -en',ex:'Welche Zahl ist das?',exCn:'这是几？'},
+ {id:'zaehlen',scene:'zahlen',type:'verb',de:'zählen',cn:'数数，计算',praet:'zählte',part:'gezählt',pres:'er zählt',aux:'haben',ex:'Zähl bitte von eins bis zehn.',exCn:'请从一数到十。'},
+ {id:'gross',scene:'zahlen',type:'adj',de:'groß',cn:'大的',comp:'größer',sup:'am größten',note:'ß 在比较级里保留，如 ein größeres Haus',ex:'Das ist eine große Zahl.',exCn:'这是个大数字。'},
+ // Essen
+ {id:'brot',scene:'essen',type:'noun',article:'das',de:'Brot',cn:'面包',plural:'die Brote · 词尾 -e',ex:'Ich esse Brot zum Frühstück.',exCn:'我早餐吃面包。'},
+ {id:'apfel',scene:'essen',type:'noun',article:'der',de:'Apfel',cn:'苹果',plural:'die Äpfel · 元音变音 ä，无词尾',ex:'Ein Apfel am Tag ist gesund.',exCn:'一天一苹果，身体健康。'},
+ {id:'milch',scene:'essen',type:'noun',article:'die',de:'Milch',cn:'牛奶',plural:'（不可数，一般无复数）',ex:'Ich trinke warme Milch.',exCn:'我喝热牛奶。'},
+ {id:'wasser',scene:'essen',type:'noun',article:'das',de:'Wasser',cn:'水',plural:'die Wasser / Wässer · 词尾 -er（少用）',ex:'Ein Glas Wasser, bitte.',exCn:'请给我一杯水。'},
+ {id:'kaese',scene:'essen',type:'noun',article:'der',de:'Käse',cn:'奶酪',plural:'die Käse · 无变化',ex:'Ich mag Käse sehr.',exCn:'我很喜欢奶酪。'},
+ {id:'ei',scene:'essen',type:'noun',article:'das',de:'Ei',cn:'鸡蛋',plural:'die Eier · 词尾 -er',ex:'Zum Frühstück esse ich ein Ei.',exCn:'早餐我吃一个鸡蛋。'},
+ {id:'suppe',scene:'essen',type:'noun',article:'die',de:'Suppe',cn:'汤',plural:'die Suppen · 词尾 -n',ex:'Die Suppe ist heiß.',exCn:'汤很烫。'},
+ {id:'essen_v',scene:'essen',type:'verb',de:'essen',cn:'吃',praet:'aß',part:'gegessen',pres:'er isst （e→i 强变化）',aux:'haben',ex:'Was isst du heute?',exCn:'你今天吃什么？'},
+ {id:'trinken',scene:'essen',type:'verb',de:'trinken',cn:'喝',praet:'trank',part:'getrunken',pres:'er trinkt',aux:'haben',ex:'Ich trinke Kaffee.',exCn:'我喝咖啡。'},
+ {id:'kochen',scene:'essen',type:'verb',de:'kochen',cn:'做饭，煮',praet:'kochte',part:'gekocht',pres:'er kocht',aux:'haben',ex:'Sie kocht heute Abend.',exCn:'她今晚做饭。'},
+ {id:'lecker',scene:'essen',type:'adj',de:'lecker',cn:'美味的',comp:'leckerer',sup:'am leckersten',note:'口语常用，可直接作表语：Das schmeckt lecker.',ex:'Das Brot ist sehr lecker.',exCn:'这面包真好吃。'},
+ {id:'frisch',scene:'essen',type:'adj',de:'frisch',cn:'新鲜的',comp:'frischer',sup:'am frischesten',note:'ein frisches Brot（中性名词前 -es）',ex:'Das Obst ist frisch.',exCn:'水果很新鲜。'},
+ {id:'suess',scene:'essen',type:'adj',de:'süß',cn:'甜的',comp:'süßer',sup:'am süßesten',note:'反义词 sauer 酸的 / salzig 咸的',ex:'Der Kuchen ist zu süß.',exCn:'蛋糕太甜了。'},
+ // Tiere
+ {id:'hund',scene:'tiere',type:'noun',article:'der',de:'Hund',cn:'狗',plural:'die Hunde · 词尾 -e',ex:'Der Hund läuft schnell.',exCn:'狗跑得很快。'},
+ {id:'katze',scene:'tiere',type:'noun',article:'die',de:'Katze',cn:'猫',plural:'die Katzen · 词尾 -n',ex:'Die Katze schläft.',exCn:'猫在睡觉。'},
+ {id:'vogel',scene:'tiere',type:'noun',article:'der',de:'Vogel',cn:'鸟',plural:'die Vögel · 元音变音 ö',ex:'Der Vogel kann fliegen.',exCn:'鸟会飞。'},
+ {id:'pferd',scene:'tiere',type:'noun',article:'das',de:'Pferd',cn:'马',plural:'die Pferde · 词尾 -e',ex:'Das Pferd ist groß.',exCn:'马很大。'},
+ {id:'fisch',scene:'tiere',type:'noun',article:'der',de:'Fisch',cn:'鱼',plural:'die Fische · 词尾 -e',ex:'Der Fisch schwimmt im Wasser.',exCn:'鱼在水里游。'},
+ {id:'laufen',scene:'tiere',type:'verb',de:'laufen',cn:'跑，走',praet:'lief',part:'gelaufen',pres:'er läuft （a→ä）',aux:'sein（移动）',ex:'Der Hund läuft im Park.',exCn:'狗在公园里跑。'},
+ {id:'fliegen',scene:'tiere',type:'verb',de:'fliegen',cn:'飞',praet:'flog',part:'geflogen',pres:'er fliegt',aux:'sein / haben',ex:'Vögel fliegen im Himmel.',exCn:'鸟在天上飞。'},
+ {id:'schnell',scene:'tiere',type:'adj',de:'schnell',cn:'快的',comp:'schneller',sup:'am schnellsten',note:'反义词 langsam 慢的',ex:'Das Pferd ist schnell.',exCn:'马跑得快。'},
+ {id:'niedlich',scene:'tiere',type:'adj',de:'niedlich',cn:'可爱的',comp:'niedlicher',sup:'am niedlichsten',note:'常形容小动物',ex:'Die kleine Katze ist niedlich.',exCn:'小猫很可爱。'},
+ // Alltag
+ {id:'haus',scene:'alltag',type:'noun',article:'das',de:'Haus',cn:'房子',plural:'die Häuser · 元音变音 ä + -er',ex:'Das Haus ist alt.',exCn:'房子很旧。'},
+ {id:'wohnung',scene:'alltag',type:'noun',article:'die',de:'Wohnung',cn:'公寓，住所',plural:'die Wohnungen · 词尾 -en',ex:'Meine Wohnung ist klein.',exCn:'我的公寓很小。'},
+ {id:'schluessel',scene:'alltag',type:'noun',article:'der',de:'Schlüssel',cn:'钥匙',plural:'die Schlüssel · 无变化',ex:'Ich habe meinen Schlüssel vergessen.',exCn:'我忘带钥匙了。'},
+ {id:'bett',scene:'alltag',type:'noun',article:'das',de:'Bett',cn:'床',plural:'die Betten · 词尾 -en',ex:'Ich gehe ins Bett.',exCn:'我上床睡觉。'},
+ {id:'zeit',scene:'alltag',type:'noun',article:'die',de:'Zeit',cn:'时间',plural:'die Zeiten · 词尾 -en',ex:'Ich habe keine Zeit.',exCn:'我没时间。'},
+ {id:'aufstehen',scene:'alltag',type:'verb',de:'aufstehen',cn:'起床（可分动词 auf·stehen）',praet:'stand auf',part:'aufgestanden',pres:'er steht auf',aux:'sein',ex:'Ich stehe um 7 Uhr auf.',exCn:'我7点起床。'},
+ {id:'schlafen',scene:'alltag',type:'verb',de:'schlafen',cn:'睡觉',praet:'schlief',part:'geschlafen',pres:'er schläft （a→ä）',aux:'haben',ex:'Das Kind schläft schon.',exCn:'孩子已经睡了。'},
+ {id:'arbeiten',scene:'alltag',type:'verb',de:'arbeiten',cn:'工作',praet:'arbeitete',part:'gearbeitet',pres:'er arbeitet',aux:'haben',ex:'Er arbeitet in Berlin.',exCn:'他在柏林工作。'},
+ {id:'muede',scene:'alltag',type:'adj',de:'müde',cn:'累的，困的',comp:'müder',sup:'am müdesten',note:'Ich bin müde. 我累了（固定搭配 sein）',ex:'Nach der Arbeit bin ich müde.',exCn:'下班后我很累。'},
+ {id:'frueh',scene:'alltag',type:'adj',de:'früh',cn:'早的',comp:'früher',sup:'am frühesten',note:'反义词 spät 晚的',ex:'Ich stehe früh auf.',exCn:'我起得早。'},
+ // Restaurant
+ {id:'speisekarte',scene:'restaurant',type:'noun',article:'die',de:'Speisekarte',cn:'菜单',plural:'die Speisekarten · 词尾 -n',ex:'Die Speisekarte, bitte.',exCn:'请给我菜单。'},
+ {id:'tisch',scene:'restaurant',type:'noun',article:'der',de:'Tisch',cn:'桌子',plural:'die Tische · 词尾 -e',ex:'Ein Tisch für zwei, bitte.',exCn:'请给我一张两人桌。'},
+ {id:'gericht',scene:'restaurant',type:'noun',article:'das',de:'Gericht',cn:'菜肴，一道菜',plural:'die Gerichte · 词尾 -e',ex:'Das ist mein Lieblingsgericht.',exCn:'这是我最喜欢的菜。'},
+ {id:'rechnung',scene:'restaurant',type:'noun',article:'die',de:'Rechnung',cn:'账单',plural:'die Rechnungen · 词尾 -en',ex:'Die Rechnung, bitte!',exCn:'买单，谢谢！'},
+ {id:'kellner',scene:'restaurant',type:'noun',article:'der',de:'Kellner',cn:'男服务员（女：die Kellnerin）',plural:'die Kellner · 无变化',ex:'Der Kellner ist freundlich.',exCn:'服务员很友好。'},
+ {id:'bestellen',scene:'restaurant',type:'verb',de:'bestellen',cn:'点单，订购',praet:'bestellte',part:'bestellt（be- 开头无 ge-）',pres:'er bestellt',aux:'haben',ex:'Ich möchte bestellen.',exCn:'我想点单。'},
+ {id:'bezahlen',scene:'restaurant',type:'verb',de:'bezahlen',cn:'付款',praet:'bezahlte',part:'bezahlt（be- 开头无 ge-）',pres:'er bezahlt',aux:'haben',ex:'Ich bezahle mit Karte.',exCn:'我刷卡付。'},
+ {id:'empfehlen',scene:'restaurant',type:'verb',de:'empfehlen',cn:'推荐',praet:'empfahl',part:'empfohlen',pres:'er empfiehlt （e→ie）',aux:'haben',ex:'Was empfehlen Sie?',exCn:'您推荐什么？'},
+ {id:'scharf',scene:'restaurant',type:'adj',de:'scharf',cn:'辣的',comp:'schärfer',sup:'am schärfsten',note:'元音变音 a→ä',ex:'Ist das Gericht scharf?',exCn:'这道菜辣吗？'},
+ {id:'haette',scene:'restaurant',type:'phrase',de:'Ich hätte gern …',cn:'我想要…（点单万能句）',plural:'礼貌说法，比 Ich will höflicher',ex:'Ich hätte gern ein Wasser.',exCn:'我想要一杯水。'},
+ {id:'gutenapp',scene:'restaurant',type:'phrase',de:'Guten Appetit!',cn:'请慢用 / 祝胃口好',plural:'吃饭前固定祝福语',ex:'Guten Appetit!',exCn:'请慢用！'},
+ // Reisen
+ {id:'zug',scene:'reisen',type:'noun',article:'der',de:'Zug',cn:'火车',plural:'die Züge · 元音变音 ü + -e',ex:'Der Zug ist pünktlich.',exCn:'火车很准时。'},
+ {id:'bahnhof',scene:'reisen',type:'noun',article:'der',de:'Bahnhof',cn:'火车站',plural:'die Bahnhöfe · 元音变音 ö + -e',ex:'Der Bahnhof ist in der Nähe.',exCn:'车站在附近。'},
+ {id:'fahrkarte',scene:'reisen',type:'noun',article:'die',de:'Fahrkarte',cn:'车票',plural:'die Fahrkarten · 词尾 -n',ex:'Ich kaufe eine Fahrkarte.',exCn:'我买一张车票。'},
+ {id:'reise_n',scene:'reisen',type:'noun',article:'die',de:'Reise',cn:'旅行',plural:'die Reisen · 词尾 -n',ex:'Gute Reise!',exCn:'旅途愉快！'},
+ {id:'fahren',scene:'reisen',type:'verb',de:'fahren',cn:'乘坐 / 驾驶出行',praet:'fuhr',part:'gefahren',pres:'er fährt （a→ä）',aux:'sein（移动）/ haben',ex:'Wir fahren mit dem Zug.',exCn:'我们坐火车去。'},
+ {id:'reisen_v',scene:'reisen',type:'verb',de:'reisen',cn:'旅行',praet:'reiste',part:'gereist',pres:'er reist',aux:'sein',ex:'Ich reise gern.',exCn:'我喜欢旅行。'},
+ {id:'weit',scene:'reisen',type:'adj',de:'weit',cn:'远的',comp:'weiter',sup:'am weitesten',note:'反义词 nah 近的',ex:'Ist es weit von hier?',exCn:'离这里远吗？'},
+];
+var NUMBERS=[['null','0'],['eins','1'],['zwei','2'],['drei','3'],['vier','4'],['fünf','5'],['sechs','6'],['sieben','7'],['acht','8'],['neun','9'],['zehn','10'],['elf','11'],['zwölf','12']];
+var INTERVALS=['5 分钟','30 分钟','12 小时','1 天','2 天','4 天','7 天','15 天','30 天'];
+var learned={};
+try{learned=JSON.parse(localStorage.getItem('dl_learned')||'{}')||{};}catch(e){learned={};}
+function saveLearned(){try{localStorage.setItem('dl_learned',JSON.stringify(learned));}catch(e){}} // id -> stage
+var currentScene='all', reviewIdx=0, revealed=false;
+
+function $(s){return document.querySelector(s)}
+function speak(text){try{var u=new SpeechSynthesisUtterance(text.replace('…',''));u.lang='de-DE';u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function typeLabel(w){return w.type==='noun'?'名词':w.type==='verb'?'动词':w.type==='adj'?'形容词':'短语'}
+function expandHtml(w){
+ if(w.type==='noun') return '<b>冠词性别：</b>'+w.article+'（'+(w.article==='der'?'阳性':w.article==='die'?'阴性':'中性')+'）<br><b>复数：</b>'+w.plural+'<br><span style="color:var(--muted)">背法：连冠词一起背 — '+w.article+' '+w.de+'</span>';
+ if(w.type==='verb') return '<b>原形：</b>'+w.de+'<br><b>现在时：</b>'+w.pres+'<br><b>过去式 Präteritum：</b>'+w.praet+'<br><b>第二分词 Partizip II：</b>'+w.part+' · 助动词 '+w.aux;
+ if(w.type==='adj') return '<b>原级：</b>'+w.de+'<br><b>比较级 Komparativ：</b>'+w.comp+'<br><b>最高级 Superlativ：</b>'+w.sup+'<br><span style="color:var(--muted)">'+(w.note||'')+'</span>';
+ return '<b>用法：</b>'+w.plural;
+}
+function renderScenes(){
+ $('#sceneChips').innerHTML=SCENES.map(function(s){return '<button class="chip '+(currentScene===s.id?'active':'')+'" onclick="setScene(\''+s.id+'\')">'+s.name+'</button>'}).join('');
+ $('#numberRule').style.display=(currentScene==='all'||currentScene==='zahlen')?'block':'none';
+}
+function setScene(id){currentScene=id;renderScenes();renderWords();}
+function renderWords(){
+ var q=($('#search').value||'').toLowerCase(), tf=$('#typeFilter').value;
+ var list=WORDS.filter(function(w){return (currentScene==='all'||w.scene===currentScene)&&(tf==='all'||w.type===tf)&&(!q||(w.de+' '+w.cn+' '+w.ex).toLowerCase().indexOf(q)>-1)});
+ $('#wordGrid').innerHTML=list.map(function(w){
+   var isL=learned[w.id]!==undefined;
+   var art=w.article?'<span class="badge '+w.article+'">'+w.article.toUpperCase()+' · '+(w.article==='der'?'阳性':w.article==='die'?'阴性':'中性')+'</span>':'<span class="badge">'+typeLabel(w)+'</span>';
+   return '<article class="card '+(isL?'learned':'')+'"><div class="top">'+art+'<span class="badge">'+typeLabel(w)+' · '+SCENES.find(function(s){return s.id===w.scene}).name.split(' ').pop()+'</span></div>'
+   +'<div class="de">'+(w.article?w.article+' ':'')+w.de+'</div><div><span class="cn">'+w.cn+'</span></div>'
+   +'<div class="expand">'+expandHtml(w)+'</div>'
+   +'<div class="example"><i>„'+w.ex+'“</i><br>'+w.exCn+'</div>'
+   +'<div class="actions"><button class="iconbtn" aria-label="朗读" onclick="speak(\''+w.de.replace(/'/g,"")+'\')">🔊</button>'
+   +(isL?'<button class="btn" onclick="toggleLearn(\''+w.id+'\')">✓ 已在单词库 · 移除</button>':'<button class="btn primary" onclick="toggleLearn(\''+w.id+'\')">✓ 背会了 · 加入复习</button>')
+   +'</div></article>'}).join('');
+ $('#noResult').style.display=list.length?'none':'block'; updateStats();
+}
+function toggleLearn(id){ if(learned[id]!==undefined){delete learned[id];}else{learned[id]=0;} renderWords(); renderBank(); renderReview(); }
+function updateStats(){
+ var n=Object.keys(learned).length;
+ $('#statTotal').textContent=WORDS.length+13; $('#statLearned').textContent=n; $('#statDue').textContent=n;
+ $('#bankCount').textContent=n?('('+n+')'):'';
+ $('#bankProg').style.width=(WORDS.length?Math.round(n/WORDS.length*100):0)+'%';
+ $('#bankHint').textContent=n?('已掌握 '+n+' / '+WORDS.length+' 个场景词（另有数字 0–12 在上方规律区）。'):'';
+}
+function renderBank(){ saveLearned();
+ var ids=Object.keys(learned);
+ $('#bankEmpty').style.display=ids.length?'none':'block';
+ $('#bankList').innerHTML=ids.map(function(id){var w=WORDS.find(function(x){return x.id===id});var st=learned[id];
+  return '<div class="row"><div><b style="font-family:Georgia,serif;font-size:18px">'+(w.article?w.article+' ':'')+w.de+'</b> <span style="color:var(--muted)">'+w.cn+' · '+typeLabel(w)+'</span><div style="font-size:12px;color:var(--muted)">阶段 '+(st+1)+' / '+INTERVALS.length+' · 下次复习：'+INTERVALS[st]+'后</div></div><button class="btn" style="flex:0 0 auto" onclick="toggleLearn(\''+id+'\')">移除</button></div>'}).join('');
+ updateStats();
+}
+function reviewList(){return Object.keys(learned).map(function(id){return WORDS.find(function(w){return w.id===id})})}
+function renderReview(){
+ var list=reviewList(); revealed=false;
+ if(!list.length){$('#flashArea').innerHTML='<div class="big" style="font-size:28px">单词库还是空的</div><p style="color:var(--muted);line-height:1.7">先去场景学习里点几个「背会了」，<br>它们就会排队出现在这里。</p><button class="btn primary" style="flex:none;padding:10px 18px" onclick="showView(\'learn\')">去学单词 →</button>';$('#rateRow').style.display='none';$('#reviewStage').textContent='还没有词';$('#dueList').innerHTML='';updateStats();return;}
+ if(reviewIdx>=list.length) reviewIdx=0;
+ var w=list[reviewIdx];
+ $('#reviewStage').textContent='第 '+(reviewIdx+1)+' / '+list.length+' 个 · 阶段 '+(learned[w.id]+1)+' · '+INTERVALS[learned[w.id]]+'间隔';
+ $('#flashArea').innerHTML='<span class="badge">'+typeLabel(w)+(w.article?' · '+w.article:'')+'</span><div class="big">'+(w.article?w.article+' ':'')+w.de+'</div><button class="btn gold" style="flex:none;padding:10px 18px" onclick="speak(\''+w.de.replace(/'/g,"")+'\')">🔊 听发音</button><div id="flashAnswer" style="display:none"><div class="cn" style="font-size:20px">'+w.cn+'</div><div class="expand" style="text-align:left;min-width:min(420px,80vw)">'+expandHtml(w)+'</div><div class="example" style="text-align:left"><i>„'+w.ex+'“</i> '+w.exCn+'</div></div><button class="btn" id="revealBtn" style="flex:none;padding:10px 18px" onclick="reveal()">显示答案</button>';
+ $('#rateRow').style.display='none';
+ $('#dueList').innerHTML=list.map(function(x,i){return '<div class="row" style="padding:10px 12px"><span><b>'+x.de+'</b> <small style="color:var(--muted)">'+x.cn+'</small></span><span class="tag">'+INTERVALS[learned[x.id]]+'</span></div>'}).join('');
+ updateStats();
+}
+function reveal(){revealed=true;document.getElementById('flashAnswer').style.display='block';document.getElementById('revealBtn').style.display='none';$('#rateRow').style.display='grid';}
+function rateWord(kind){
+ var list=reviewList(); if(!list.length) return; var w=list[reviewIdx];
+ if(kind==='know') learned[w.id]=Math.min(learned[w.id]+1, INTERVALS.length-1);
+ if(kind==='forget') learned[w.id]=0;
+ reviewIdx++; if(reviewIdx>=list.length){reviewIdx=0; $('#flashArea').innerHTML='<div class="big" style="font-size:30px">🎉 这一轮复习完了</div><p style="color:var(--muted)">点下方按钮再来一轮，或去学新词。</p><button class="btn primary" style="flex:none;padding:10px 18px" onclick="renderReview()">再来一轮</button>'; $('#rateRow').style.display='none'; renderBank(); return;}
+ renderBank(); renderReview();
+}
+function showView(name){
+ document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('active',b.dataset.view===name)});
+ document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+ document.getElementById('view-'+name).classList.add('active');
+ if(name==='review') renderReview(); if(name==='bank') renderBank();
+}
+document.querySelectorAll('.nav button').forEach(function(b){b.addEventListener('click',function(){showView(b.dataset.view)})});
+$('#search').addEventListener('input',renderWords); $('#typeFilter').addEventListener('change',renderWords);
+$('#numGrid').innerHTML=NUMBERS.map(function(n){return '<span class="num"><b>'+n[0]+'</b> = '+n[1]+'</span>'}).join('')+'<span class="num exc"><b>sechzehn</b> = 16 例外</span><span class="num exc"><b>siebzehn</b> = 17 例外</span><span class="num exc"><b>zwanzig</b> = 20 例外</span><span class="num exc"><b>dreißig</b> = 30 例外</span>';
+renderScenes(); renderWords(); renderBank(); renderReview();
+</script>
+</body>
+</html>
